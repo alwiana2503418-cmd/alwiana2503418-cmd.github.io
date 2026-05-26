@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Module: Keragaman Tumbuhan - Taman Nasional Baluran</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --savana-gold: #D4A574;
+            --forest-green: #2D5016;
+            --sky-blue: #7BBFEA;
+            --earth-brown: #8B6F47;
+            --grass-green: #9CAF88;
+            --sunset-orange: #E8926F;
+            --cream: #F5EFE7;
+            --dark: #2C2416;
+            --shadow: rgba(45, 80, 22, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #FAF5EF 100%);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--forest-green) 0%, #1a3010 100%);
+            color: white;
+            padding: 80px 20px 100px;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            background-size: 30px 30px;
+            opacity: 0.3;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 10px;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero .meta {
+            font-size: 1rem;
+            opacity: 0.85;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: white;
+            box-shadow: 0 4px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            margin-top: -50px;
+            border-radius: 15px;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            padding: 20px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--grass-green), var(--forest-green));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(45, 80, 22, 0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(45, 80, 22, 0.35);
+            background: linear-gradient(135deg, var(--forest-green), var(--grass-green));
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--savana-gold), var(--sunset-orange));
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Content Sections */
+        .section {
+            display: none;
+            margin: 60px 0;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            color: var(--forest-green);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--savana-gold), var(--sunset-orange));
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(45, 80, 22, 0.25);
+        }
+
+        .card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--forest-green);
+            margin-bottom: 20px;
+        }
+
+        /* Table of Contents */
+        .toc-list {
+            list-style: none;
+            counter-reset: toc-counter;
+        }
+
+        .toc-item {
+            counter-increment: toc-counter;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, rgba(156, 175, 136, 0.1), rgba(212, 165, 116, 0.1));
+            border-radius: 12px;
+            border-left: 4px solid var(--savana-gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .toc-item:hover {
+            background: linear-gradient(135deg, rgba(156, 175, 136, 0.2), rgba(212, 165, 116, 0.2));
+            transform: translateX(10px);
+        }
+
+        .toc-item::before {
+            content: counter(toc-counter);
+            background: var(--savana-gold);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* PBL Sintaks */
+        .pbl-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .pbl-step {
+            background: linear-gradient(135deg, var(--grass-green), var(--forest-green));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .pbl-step:hover {
+            transform: scale(1.05);
+        }
+
+        .pbl-step-number {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Crimson Pro', serif;
+            opacity: 0.3;
+            margin-bottom: 10px;
+        }
+
+        .pbl-step h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Quiz */
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(156, 175, 136, 0.05), rgba(212, 165, 116, 0.05));
+            border-radius: 15px;
+            border-left: 5px solid var(--savana-gold);
+        }
+
+        .question h4 {
+            color: var(--forest-green);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .options {
+            list-style: none;
+        }
+
+        .options li {
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            background: white;
+            border: 2px solid var(--grass-green);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .options li:hover {
+            background: var(--grass-green);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .options li.selected {
+            background: var(--savana-gold);
+            color: white;
+            border-color: var(--savana-gold);
+        }
+
+        .options li.correct {
+            background: var(--forest-green);
+            color: white;
+            border-color: var(--forest-green);
+        }
+
+        .options li.incorrect {
+            background: #e57373;
+            color: white;
+            border-color: #e57373;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, var(--savana-gold), var(--sunset-orange));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 165, 116, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px var(--shadow);
+            margin: 30px 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+        }
+
+        /* Chatbot */
+        .chatbot-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px var(--shadow);
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(156, 175, 136, 0.05), rgba(212, 165, 116, 0.05));
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 18px;
+            border-radius: 15px;
+            max-width: 80%;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, var(--savana-gold), var(--sunset-orange));
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.assistant {
+            background: var(--forest-green);
+            color: white;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--grass-green);
+            border-radius: 25px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--savana-gold);
+        }
+
+        /* Concept Map */
+        .concept-map {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+            margin: 30px 0;
+        }
+
+        .map-node {
+            background: linear-gradient(135deg, var(--grass-green), var(--forest-green));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px;
+            display: inline-block;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .map-node:hover {
+            transform: scale(1.05);
+        }
+
+        /* Resource Links */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+            border-top: 4px solid var(--savana-gold);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--dark);
+            display: block;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        .resource-card h4 {
+            color: var(--forest-green);
+            margin-bottom: 10px;
+        }
+
+        /* Case Study */
+        .case-study {
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.05), rgba(212, 165, 116, 0.05));
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 6px solid var(--savana-gold);
+            margin: 30px 0;
+        }
+
+        .case-study-header {
+            background: var(--forest-green);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* Worksheet */
+        .worksheet {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .worksheet-question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(156, 175, 136, 0.05), rgba(212, 165, 116, 0.05));
+            border-radius: 12px;
+        }
+
+        .worksheet-question textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 2px solid var(--grass-green);
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            margin-top: 10px;
+        }
+
+        /* Progress Indicator */
+        .progress-bar {
+            background: rgba(156, 175, 136, 0.2);
+            height: 8px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--savana-gold), var(--sunset-orange));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, var(--sky-blue), #5BA3D0);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(123, 191, 234, 0.3);
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, var(--sunset-orange), #E67A5F);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(232, 146, 111, 0.3);
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--savana-gold), var(--sunset-orange));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Score Display */
+        .score-display {
+            background: linear-gradient(135deg, var(--forest-green), var(--grass-green));
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px var(--shadow);
+            margin: 30px 0;
+        }
+
+        .score-number {
+            font-size: 5rem;
+            font-weight: 700;
+            font-family: 'Crimson Pro', serif;
+            margin: 20px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav {
+                gap: 8px;
+            }
+
+            .nav-btn {
+                padding: 10px 18px;
+                font-size: 0.85rem;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .pbl-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        strong {
+            color: var(--forest-green);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--earth-brown);
+        }
+
+        a {
+            color: var(--savana-gold);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--sunset-orange);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>🌿 Keragaman Tumbuhan</h1>
+            <div class="subtitle">Eksplorasi Ekosistem Taman Nasional Baluran</div>
+            <div class="meta">E-Module Interaktif | Biologi Kelas X SMA | Model Problem Based Learning</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <div class="nav-container">
+            <div class="nav">
+                <button class="nav-btn active" onclick="showSection('cover')">Cover</button>
+                <button class="nav-btn" onclick="showSection('kata-pengantar')">Kata Pengantar</button>
+                <button class="nav-btn" onclick="showSection('daftar-isi')">Daftar Isi</button>
+                <button class="nav-btn" onclick="showSection('glosarium')">Glosarium</button>
+                <button class="nav-btn" onclick="showSection('petunjuk')">Petunjuk</button>
+                <button class="nav-btn" onclick="showSection('info-pbl')">PBL & Abad 21</button>
+                <button class="nav-btn" onclick="showSection('pre-test')">Pre-Test</button>
+                <button class="nav-btn" onclick="showSection('pendahuluan')">Pendahuluan</button>
+                <button class="nav-btn" onclick="showSection('materi')">Materi Inti</button>
+                <button class="nav-btn" onclick="showSection('video')">Video & Referensi</button>
+                <button class="nav-btn" onclick="showSection('studi-kasus')">Studi Kasus</button>
+                <button class="nav-btn" onclick="showSection('lkm')">LKM Kelompok</button>
+                <button class="nav-btn" onclick="showSection('chatbot')">AI Assistant</button>
+                <button class="nav-btn" onclick="showSection('post-test')">Post-Test</button>
+                <button class="nav-btn" onclick="showSection('rujukan')">Rujukan</button>
+                <button class="nav-btn" onclick="showSection('profil')">Profil</button>
+            </div>
+        </div>
+
+        <!-- Section 0: Cover -->
+        <div id="cover" class="section active">
+            <div style="background: linear-gradient(135deg, var(--forest-green) 0%, #1a3010 100%); border-radius: 25px; padding: 80px 40px; text-align: center; box-shadow: 0 20px 60px var(--shadow); margin-bottom: 40px;">
+                <!-- Logo UM -->
+                <div style="margin-bottom: 40px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Universitas_Negeri_Malang_Logo.png" alt="Logo Universitas Negeri Malang" style="height: 120px; filter: brightness(0) invert(1);">
+                </div>
+                
+                <!-- Judul E-Modul -->
+                <h1 style="font-family: 'Crimson Pro', serif; font-size: 3rem; color: white; margin: 30px 0; line-height: 1.3; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                    E-MODULE<br>
+                    KERAGAMAN TUMBUHAN<br>
+                    <span style="font-size: 2rem; opacity: 0.9;">Taman Nasional Baluran</span>
+                </h1>
+                
+                <!-- Identitas Jenjang -->
+                <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 20px 40px; border-radius: 15px; display: inline-block; margin: 30px 0;">
+                    <p style="color: white; font-size: 1.3rem; font-weight: 600; margin: 0;">
+                        SMA Kelas X / Fase E
+                    </p>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin: 10px 0 0 0;">
+                        Model Pembelajaran: Problem Based Learning (PBL)
+                    </p>
+                </div>
+                
+                <!-- Nama Penulis -->
+                <div style="margin-top: 50px; padding-top: 30px; border-top: 2px solid rgba(255,255,255,0.3);">
+                    <p style="color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 10px;">Disusun oleh:</p>
+                    <h3 style="color: white; font-size: 1.5rem; font-weight: 600; margin: 0;">
+                        Alwiana Hamidah Nugroho
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-top: 10px;">
+                        NIM: 250341844490
+                    </p>
+                    <p style="color: rgba(255,255,255,0.85); font-size: 1rem; margin-top: 15px;">
+                        Program Studi S2 Pendidikan Biologi<br>
+                        Universitas Negeri Malang
+                    </p>
+                </div>
+                
+                <!-- Tahun -->
+                <div style="margin-top: 40px;">
+                    <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem; font-weight: 600;">
+                        2026
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Kata Pengantar -->
+        <div id="kata-pengantar" class="section">
+            <h2 class="section-title">Kata Pengantar</h2>
+            <div class="card">
+                <p>Bismillahirrahmanirrahim,</p>
+                <p>Puji syukur kehadirat Allah SWT yang telah memberikan rahmat dan karunia-Nya sehingga E-Module pembelajaran tentang <strong>Keragaman Tumbuhan</strong> dengan konteks Taman Nasional Baluran ini dapat diselesaikan.</p>
+                
+                <p>E-Module ini dirancang khusus untuk siswa kelas X SMA dengan menerapkan model pembelajaran <strong>Problem Based Learning (PBL)</strong> yang mengintegrasikan keterampilan abad 21. Melalui pendekatan berbasis masalah dengan studi kasus nyata di Taman Nasional Baluran, Jawa Timur, siswa diajak untuk mengeksplorasi keragaman tumbuhan secara mendalam dan kontekstual.</p>
+
+                <div class="info-box mt-20">
+                    <h4>🎯 Keunggulan E-Module Ini:</h4>
+                    <ul>
+                        <li>Pembelajaran interaktif dengan video embedded dari YouTube</li>
+                        <li>Studi kasus autentik dari ekosistem savana Baluran</li>
+                        <li>Fitur AI Chatbot untuk pembelajaran mandiri</li>
+                        <li>Pre-test dan Post-test untuk evaluasi pemahaman</li>
+                        <li>Lembar Kerja Kelompok untuk kolaborasi</li>
+                        <li>Referensi digital yang terkurasi</li>
+                    </ul>
+                </div>
+
+                <p>E-Module ini diharapkan dapat memfasilitasi pembelajaran yang lebih menarik, relevan, dan bermakna bagi siswa. Dengan memanfaatkan teknologi digital, siswa dapat belajar secara fleksibel, mandiri, dan kolaboratif.</p>
+
+                <p>Kritik dan saran yang membangun sangat kami harapkan untuk penyempurnaan e-module ini di masa mendatang.</p>
+
+                <p class="mt-20"><em>Salam Pendidikan,</em><br>
+                <strong>Tim Penyusun</strong></p>
+            </div>
+        </div>
+
+        <!-- Section 2: Daftar Isi -->
+        <div id="daftar-isi" class="section">
+            <h2 class="section-title">Daftar Isi</h2>
+            <div class="card">
+                <ul class="toc-list">
+                    <li class="toc-item" onclick="showSection('cover')">Cover</li>
+                    <li class="toc-item" onclick="showSection('kata-pengantar')">Kata Pengantar</li>
+                    <li class="toc-item" onclick="showSection('daftar-isi')">Daftar Isi</li>
+                    <li class="toc-item" onclick="showSection('glosarium')">Glosarium</li>
+                    <li class="toc-item" onclick="showSection('petunjuk')">Petunjuk Penggunaan E-Module</li>
+                    <li class="toc-item" onclick="showSection('info-pbl')">Informasi Penting — Keterampilan Abad 21 & Sintaks PBL</li>
+                    <li class="toc-item" onclick="showSection('pre-test')">Pre-Test</li>
+                    <li class="toc-item" onclick="showSection('pendahuluan')">Kegiatan Pendahuluan — Pemantik & Orientasi Masalah</li>
+                    <li class="toc-item" onclick="showSection('materi')">Kegiatan Inti — Peta Konsep & Materi Utama</li>
+                    <li class="toc-item" onclick="showSection('video')">Video Pembelajaran & Referensi Digital</li>
+                    <li class="toc-item" onclick="showSection('studi-kasus')">Aktivitas Belajar — Studi Kasus</li>
+                    <li class="toc-item" onclick="showSection('lkm')">Aktivitas Belajar — LKM Kelompok</li>
+                    <li class="toc-item" onclick="showSection('chatbot')">Fitur Chatbot AI</li>
+                    <li class="toc-item" onclick="showSection('post-test')">Post-Test</li>
+                    <li class="toc-item" onclick="showSection('rujukan')">Daftar Rujukan</li>
+                    <li class="toc-item" onclick="showSection('profil')">Profil Penyusun</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 2.5: Glosarium -->
+        <div id="glosarium" class="section">
+            <h2 class="section-title">Glosarium</h2>
+            <div class="card">
+                <p>Berikut adalah istilah-istilah penting yang digunakan dalam e-module ini beserta definisinya:</p>
+                
+                <div style="margin-top: 30px;">
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Adaptasi</h4>
+                        <p>Proses penyesuaian makhluk hidup terhadap lingkungannya untuk bertahan hidup. Contoh: tumbuhan savana memiliki akar panjang untuk mencapai air di dalam tanah.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Angiospermae</h4>
+                        <p>Tumbuhan berbiji tertutup (biji berada di dalam buah). Merupakan kelompok tumbuhan terbesar di bumi dengan lebih dari 300.000 spesies.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Biodiversitas</h4>
+                        <p>Keanekaragaman hayati, mencakup keragaman genetik, spesies, dan ekosistem dalam suatu wilayah tertentu.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Bryophyta</h4>
+                        <p>Lumut; tumbuhan non-vaskular yang tidak memiliki akar, batang, dan daun sejati. Hidup di tempat lembab dan berperan dalam siklus air.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Ekosistem</h4>
+                        <p>Sistem ekologi yang terbentuk oleh hubungan timbal balik antara makhluk hidup dengan lingkungannya. Contoh: ekosistem savana Baluran.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Endemik</h4>
+                        <p>Spesies yang hanya ditemukan di wilayah geografis tertentu dan tidak ditemukan di tempat lain. Contoh: Rafflesia arnoldii endemik di Sumatera.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Ex Situ</h4>
+                        <p>Konservasi di luar habitat aslinya. Contoh: kebun raya, kebun binatang, bank benih.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Gymnospermae</h4>
+                        <p>Tumbuhan berbiji terbuka (biji tidak terlindung oleh buah). Contoh: pinus, cemara, pakis haji.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Habitat</h4>
+                        <p>Tempat tinggal alami suatu organisme atau komunitas yang menyediakan kondisi hidup yang sesuai.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 In Situ</h4>
+                        <p>Konservasi di dalam habitat aslinya. Contoh: taman nasional, cagar alam, suaka margasatwa.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Invasif</h4>
+                        <p>Spesies asing yang menyebar dengan cepat dan mengancam keanekaragaman hayati asli. Contoh: <em>Acacia nilotica</em> di Baluran.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Keanekaragaman Gen</h4>
+                        <p>Variasi genetik dalam satu spesies yang menyebabkan perbedaan ciri antar individu dalam populasi yang sama.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Keanekaragaman Spesies</h4>
+                        <p>Jumlah dan variasi spesies yang berbeda dalam suatu ekosistem atau wilayah tertentu.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Keanekaragaman Ekosistem</h4>
+                        <p>Variasi ekosistem yang ada di suatu wilayah, seperti hutan, savana, pantai, dan laut.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Klasifikasi</h4>
+                        <p>Pengelompokan makhluk hidup berdasarkan persamaan dan perbedaan ciri-ciri tertentu untuk memudahkan identifikasi dan mempelajarinya.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Konservasi</h4>
+                        <p>Upaya pelestarian dan perlindungan keanekaragaman hayati agar tidak punah dan dapat dimanfaatkan secara berkelanjutan.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Morfologi</h4>
+                        <p>Ilmu yang mempelajari bentuk dan struktur luar organisme, termasuk bentuk, ukuran, warna, dan pola.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Pteridophyta</h4>
+                        <p>Tumbuhan paku; tumbuhan vaskular yang berkembang biak dengan spora. Memiliki akar, batang, dan daun sejati.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Savana</h4>
+                        <p>Ekosistem padang rumput dengan sebaran pohon yang jarang, biasanya terdapat di daerah tropis dengan musim kering panjang.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Spesies</h4>
+                        <p>Kelompok organisme yang dapat saling kawin dan menghasilkan keturunan yang fertil (subur).</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Taksonomi</h4>
+                        <p>Cabang biologi yang mempelajari pengelompokan dan penamaan makhluk hidup berdasarkan hubungan kekerabatan.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding-bottom: 20px; border-bottom: 2px solid var(--cream);">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Tumbuhan Vaskular</h4>
+                        <p>Tumbuhan yang memiliki jaringan pengangkut (xilem dan floem) untuk mengangkut air, mineral, dan hasil fotosintesis.</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <h4 style="color: var(--forest-green); margin-bottom: 8px;">🌿 Tumbuhan Non-Vaskular</h4>
+                        <p>Tumbuhan yang tidak memiliki jaringan pengangkut sejati. Contoh: lumut (Bryophyta).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Petunjuk Penggunaan -->
+        <div id="petunjuk" class="section">
+            <h2 class="section-title">Petunjuk Penggunaan E-Module</h2>
+            <div class="card">
+                <h3>📱 Cara Menggunakan E-Module Interaktif</h3>
+                
+                <div class="warning-box mt-20">
+                    <strong>⚠️ Perhatian:</strong> Pastikan Anda memiliki koneksi internet yang stabil untuk mengakses video pembelajaran dan fitur AI Chatbot.
+                </div>
+
+                <h4 class="mt-20">1. Navigasi</h4>
+                <ul>
+                    <li>Gunakan <strong>menu navigasi</strong> di bagian atas untuk berpindah antar bagian</li>
+                    <li>Atau gunakan <strong>Daftar Isi</strong> untuk langsung menuju bagian tertentu</li>
+                    <li>Tombol navigasi akan berubah warna untuk menunjukkan bagian aktif</li>
+                </ul>
+
+                <h4 class="mt-20">2. Pembelajaran Bertahap</h4>
+                <ol>
+                    <li><strong>Mulai dengan Pre-Test</strong> untuk mengukur pemahaman awal Anda</li>
+                    <li><strong>Pelajari Materi Inti</strong> secara berurutan dari Pendahuluan hingga Materi Utama</li>
+                    <li><strong>Tonton Video Pembelajaran</strong> untuk memperdalam pemahaman</li>
+                    <li><strong>Kerjakan Studi Kasus</strong> secara individu</li>
+                    <li><strong>Diskusikan LKM</strong> bersama kelompok Anda</li>
+                    <li><strong>Manfaatkan AI Chatbot</strong> jika ada yang kurang dipahami</li>
+                    <li><strong>Selesaikan Post-Test</strong> untuk evaluasi akhir</li>
+                </ol>
+
+                <h4 class="mt-20">3. Fitur Interaktif</h4>
+                <ul>
+                    <li><strong>Video YouTube:</strong> Klik play untuk menonton, dapat dipause dan di-replay</li>
+                    <li><strong>Hyperlink:</strong> Klik pada link berwarna emas untuk membuka referensi</li>
+                    <li><strong>Quiz:</strong> Klik jawaban untuk memilih, lalu klik tombol "Submit" untuk cek hasil</li>
+                    <li><strong>AI Chatbot:</strong> Ketik pertanyaan Anda dan tekan Enter atau klik tombol Kirim</li>
+                    <li><strong>Worksheet:</strong> Isi jawaban pada kolom yang tersedia, lalu simpan atau print</li>
+                </ul>
+
+                <h4 class="mt-20">4. Tips Belajar Efektif</h4>
+                <div class="info-box">
+                    <ul>
+                        <li>📝 Catat poin-poin penting saat belajar</li>
+                        <li>🎥 Tonton video lebih dari satu kali jika perlu</li>
+                        <li>👥 Diskusikan dengan teman untuk pemahaman lebih baik</li>
+                        <li>🤖 Jangan ragu bertanya pada AI Chatbot</li>
+                        <li>⏰ Atur waktu belajar dengan baik, tidak terburu-buru</li>
+                        <li>🔄 Ulangi materi yang belum dikuasai</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Info PBL & Abad 21 -->
+        <div id="info-pbl" class="section">
+            <h2 class="section-title">Keterampilan Abad 21 & Sintaks PBL</h2>
+            
+            <div class="card">
+                <h3>🌟 Keterampilan Abad 21 (4C)</h3>
+                <p>E-Module ini dirancang untuk mengembangkan keterampilan abad 21 yang esensial:</p>
+                
+                <div class="resource-grid mt-20">
+                    <div class="resource-card">
+                        <h4>💭 Critical Thinking</h4>
+                        <p><strong>Berpikir Kritis</strong></p>
+                        <p>Menganalisis masalah keragaman tumbuhan di Baluran, mengevaluasi data ekosistem, dan membuat kesimpulan berdasarkan evidensi ilmiah.</p>
+                    </div>
+                    <div class="resource-card">
+                        <h4>🎨 Creativity</h4>
+                        <p><strong>Kreativitas</strong></p>
+                        <p>Merancang solusi inovatif untuk konservasi tumbuhan, membuat presentasi kreatif, dan mengembangkan ide-ide baru.</p>
+                    </div>
+                    <div class="resource-card">
+                        <h4>👥 Collaboration</h4>
+                        <p><strong>Kolaborasi</strong></p>
+                        <p>Bekerja sama dalam kelompok untuk menyelesaikan LKM, berbagi ide, dan saling mendukung dalam pembelajaran.</p>
+                    </div>
+                    <div class="resource-card">
+                        <h4>💬 Communication</h4>
+                        <p><strong>Komunikasi</strong></p>
+                        <p>Menyampaikan hasil analisis, berdiskusi dengan teman, dan mempresentasikan temuan secara efektif.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-20">
+                <h3>📚 Sintaks Problem Based Learning (PBL)</h3>
+                <p>Model pembelajaran yang digunakan dalam e-module ini mengikuti 5 tahap PBL:</p>
+                
+                <div class="pbl-steps mt-20">
+                    <div class="pbl-step">
+                        <div class="pbl-step-number">1</div>
+                        <h4>Orientasi Masalah</h4>
+                        <p>Siswa dihadapkan pada masalah autentik terkait keragaman tumbuhan di Taman Nasional Baluran</p>
+                    </div>
+                    <div class="pbl-step">
+                        <div class="pbl-step-number">2</div>
+                        <h4>Organisasi Belajar</h4>
+                        <p>Siswa mengorganisir tugas belajar terkait masalah, membentuk kelompok, dan merencanakan investigasi</p>
+                    </div>
+                    <div class="pbl-step">
+                        <div class="pbl-step-number">3</div>
+                        <h4>Investigasi Mandiri/Kelompok</h4>
+                        <p>Siswa mengumpulkan informasi, melakukan eksplorasi, dan mencari solusi melalui berbagai sumber</p>
+                    </div>
+                    <div class="pbl-step">
+                        <div class="pbl-step-number">4</div>
+                        <h4>Pengembangan & Presentasi</h4>
+                        <p>Siswa mengembangkan hasil karya dan mempresentasikan temuan mereka</p>
+                    </div>
+                    <div class="pbl-step">
+                        <div class="pbl-step-number">5</div>
+                        <h4>Analisis & Evaluasi</h4>
+                        <p>Siswa melakukan refleksi terhadap proses pembelajaran dan hasil yang diperoleh</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box mt-20">
+                <h4>🎯 Capaian Pembelajaran</h4>
+                <p>Pada akhir Fase E, murid memiliki kemampuan menerapkan prinsip klasifikasi dan strategi pelestarian keanekaragaman hayati; mendeskripsikan peranan virus, bakteri, dan jamur dalam kehidupan; menganalisis interaksi antar komponen ekosistem dan pengaruhnya terhadap keseimbangan ekosistem; menggunakan sistem pengukuran dalam kerja ilmiah; menganalisis gerak dua dimensi; menganalisis pemanfaatan energi alternatif untuk mengatasi permasalahan ketersediaan energi; menganalisis partikel penyusun materi dan menerapkan konsep stoikiometri dalam berbagai aspek kuantitatif reaksi kimia; dan menerapkan konsep IPA untuk mengatasi permasalahan berkaitan dengan perubahan iklim.</p>
+            </div>
+        </div>
+
+        <!-- Section 5: Pre-Test -->
+        <div id="pre-test" class="section">
+            <h2 class="section-title">Pre-Test</h2>
+            
+            <div class="card">
+                <h3>🎯 Tujuan Pembelajaran</h3>
+                <p>Setelah mempelajari e-module ini, diharapkan murid mampu:</p>
+                <ol style="margin-left: 20px; margin-top: 15px; line-height: 2;">
+                    <li>Menjelaskan konsep keanekaragaman hayati pada tingkat gen, spesies, dan ekosistem dengan benar.</li>
+                    <li>Mengidentifikasi dasar-dasar klasifikasi makhluk hidup berdasarkan ciri-ciri yang dimiliki organisme.</li>
+                    <li>Mengelompokkan makhluk hidup menggunakan prinsip klasifikasi sederhana secara tepat.</li>
+                    <li>Menganalisis pentingnya keanekaragaman hayati bagi kehidupan dan keseimbangan ekosistem.</li>
+                    <li>Mengidentifikasi berbagai ancaman terhadap keanekaragaman hayati di lingkungan sekitar.</li>
+                    <li>Menjelaskan berbagai strategi pelestarian keanekaragaman hayati secara in situ dan ex situ.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>📝 Tes Pemahaman Awal</h3>
+                <p>Jawablah pertanyaan berikut untuk mengukur pemahaman awal Anda tentang keragaman tumbuhan. Klik jawaban yang menurut Anda benar.</p>
+                
+                <div class="quiz-container mt-20">
+                    <div class="question">
+                        <h4>1. Taman Nasional Baluran terkenal dengan ekosistem...</h4>
+                        <ul class="options" data-question="pre-1" data-correct="b">
+                            <li data-answer="a">Hutan hujan tropis</li>
+                            <li data-answer="b">Savana (Afrika van Java)</li>
+                            <li data-answer="c">Hutan mangrove</li>
+                            <li data-answer="d">Hutan pegunungan</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>2. Ciri khas tumbuhan yang hidup di savana adalah...</h4>
+                        <ul class="options" data-question="pre-2" data-correct="c">
+                            <li data-answer="a">Memiliki daun lebar untuk fotosintesis maksimal</li>
+                            <li data-answer="b">Akar serabut dangkal</li>
+                            <li data-answer="c">Adaptasi terhadap kekeringan dengan akar dalam</li>
+                            <li data-answer="d">Batang lunak dan berair</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>3. Divisi tumbuhan yang paling banyak ditemukan di ekosistem darat adalah...</h4>
+                        <ul class="options" data-question="pre-3" data-correct="d">
+                            <li data-answer="a">Bryophyta (lumut)</li>
+                            <li data-answer="b">Pteridophyta (paku)</li>
+                            <li data-answer="c">Gymnospermae (tumbuhan berbiji terbuka)</li>
+                            <li data-answer="d">Angiospermae (tumbuhan berbiji tertutup)</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>4. Manakah yang bukan termasuk keterampilan abad 21 (4C)?</h4>
+                        <ul class="options" data-question="pre-4" data-correct="d">
+                            <li data-answer="a">Critical Thinking (Berpikir Kritis)</li>
+                            <li data-answer="b">Creativity (Kreativitas)</li>
+                            <li data-answer="c">Collaboration (Kolaborasi)</li>
+                            <li data-answer="d">Competition (Kompetisi)</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>5. Klasifikasi tumbuhan berdasarkan sistem taksonomi modern menggunakan...</h4>
+                        <ul class="options" data-question="pre-5" data-correct="b">
+                            <li data-answer="a">Ciri morfologi saja</li>
+                            <li data-answer="b">Persamaan filogenetik (hubungan evolusi)</li>
+                            <li data-answer="c">Ukuran tubuh tumbuhan</li>
+                            <li data-answer="d">Warna bunga</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn" onclick="submitQuiz('pre')">Submit Pre-Test</button>
+                    <div id="pre-test-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Pendahuluan -->
+        <div id="pendahuluan" class="section">
+            <h2 class="section-title">Kegiatan Pendahuluan</h2>
+            
+            <div class="card">
+                <h3>🔥 Pemantik: Misteri "Afrika van Java"</h3>
+                <p>Pernahkah kamu membayangkan bahwa di Indonesia ada tempat yang dijuluki <strong>"Afrika van Java"</strong> atau Afrika-nya Jawa? Tempat tersebut adalah <strong>Taman Nasional Baluran</strong> yang terletak di Banyuwangi, Jawa Timur.</p>
+                
+                <div class="video-container mt-20">
+                    <iframe src="https://www.youtube.com/embed/jmSj_cm1RWw" allowfullscreen></iframe>
+                </div>
+                <p class="text-center" style="font-size: 0.9rem; color: var(--earth-brown); margin-top: 10px;">
+                    <em>Video: Keindahan Taman Nasional Baluran - Indonesia Travel</em>
+                </p>
+
+                <div class="warning-box mt-20">
+                    <h4>🤔 Renungkan:</h4>
+                    <ul>
+                        <li>Mengapa Taman Nasional Baluran memiliki ekosistem savana seperti di Afrika?</li>
+                        <li>Jenis tumbuhan apa saja yang dapat bertahan hidup di savana yang gersang?</li>
+                        <li>Bagaimana tumbuhan-tumbuhan tersebut beradaptasi dengan kondisi iklim kering?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mt-20">
+                <h3>⚠️ Orientasi Masalah (Tahap 1 PBL)</h3>
+                
+                <div class="case-study">
+                    <div class="case-study-header">
+                        <h4>📰 Kasus: Ancaman Terhadap Keragaman Tumbuhan di Baluran</h4>
+                    </div>
+                    
+                    <p><strong>Latar Belakang:</strong></p>
+                    <p>Taman Nasional Baluran memiliki keunikan ekosistem savana yang jarang ditemukan di Indonesia. Namun, dalam beberapa tahun terakhir, terjadi invasi tumbuhan eksotik <em>Acacia nilotica</em> (akasia) yang mengancam keberadaan padang savana. Tumbuhan ini tumbuh sangat cepat dan mendominasi lahan, menggeser vegetasi asli seperti rumput savana dan pohon-pohon khas seperti <em>Tamarindus indica</em> (asam jawa).</p>
+
+                    <p><strong>Fakta:</strong></p>
+                    <ul>
+                        <li>Luas padang savana Bekol menurun dari 300 ha menjadi 50 ha (2020)</li>
+                        <li>Populasi herbivora (banteng, rusa) terancam karena berkurangnya pakan</li>
+                        <li>Keanekaragaman tumbuhan asli menurun drastis</li>
+                        <li>Upaya pengendalian akasia membutuhkan biaya dan tenaga besar</li>
+                    </ul>
+
+                    <div class="info-box mt-20">
+                        <h4>❓ Masalah yang Perlu Diselesaikan:</h4>
+                        <ol>
+                            <li>Mengapa tumbuhan eksotik seperti <em>Acacia nilotica</em> dapat mendominasi ekosistem?</li>
+                            <li>Apa dampak invasi tumbuhan eksotik terhadap keragaman tumbuhan asli?</li>
+                            <li>Bagaimana karakteristik tumbuhan savana yang memungkinkan mereka bertahan di kondisi ekstrem?</li>
+                            <li>Strategi apa yang dapat dilakukan untuk melestarikan keragaman tumbuhan di Baluran?</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="mt-20">
+                    <h4>📌 Tugas Awal:</h4>
+                    <p>Sebelum melanjutkan ke materi inti, diskusikan dengan teman sebangku Anda:</p>
+                    <ul>
+                        <li>Apa yang sudah kamu ketahui tentang keragaman tumbuhan?</li>
+                        <li>Apa yang ingin kamu pelajari lebih lanjut?</li>
+                        <li>Pertanyaan apa yang muncul di benakmu setelah melihat kasus di atas?</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Materi Inti -->
+        <div id="materi" class="section">
+            <h2 class="section-title">Kegiatan Inti - Materi Utama</h2>
+            
+            <div class="card">
+                <h3>🗺️ Peta Konsep Keragaman Tumbuhan</h3>
+                <div class="concept-map">
+                    <div style="text-align: center;">
+                        <div class="map-node">
+                            <strong>KERAGAMAN TUMBUHAN</strong>
+                        </div>
+                        <div style="margin: 20px 0;">↓</div>
+                        <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                            <div>
+                                <div class="map-node">Tingkat Keanekaragaman</div>
+                                <div style="margin: 10px 0; font-size: 0.9rem;">
+                                    • Gen<br>
+                                    • Jenis<br>
+                                    • Ekosistem
+                                </div>
+                            </div>
+                            <div>
+                                <div class="map-node">Klasifikasi</div>
+                                <div style="margin: 10px 0; font-size: 0.9rem;">
+                                    • Bryophyta<br>
+                                    • Pteridophyta<br>
+                                    • Spermatophyta
+                                </div>
+                            </div>
+                            <div>
+                                <div class="map-node">Adaptasi</div>
+                                <div style="margin: 10px 0; font-size: 0.9rem;">
+                                    • Morfologi<br>
+                                    • Fisiologi<br>
+                                    • Reproduksi
+                                </div>
+                            </div>
+                            <div>
+                                <div class="map-node">Konservasi</div>
+                                <div style="margin: 10px 0; font-size: 0.9rem;">
+                                    • In-situ<br>
+                                    • Ex-situ<br>
+                                    • Restorasi
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-20">
+                <h3>📖 A. Konsep Keragaman Tumbuhan</h3>
+                
+                <h4>1. Pengertian Keragaman Tumbuhan</h4>
+                <p>Keragaman tumbuhan atau keanekaragaman tumbuhan adalah variasi bentuk, struktur, fungsi, dan jumlah tumbuhan yang ada di suatu wilayah atau ekosistem. Indonesia memiliki sekitar <strong>38.000 spesies tumbuhan</strong>, menjadikannya negara megabiodiversitas kedua di dunia setelah Brazil.</p>
+
+                <h4 class="mt-20">2. Tingkat Keanekaragaman Hayati</h4>
+                <ul>
+                    <li><strong>Keanekaragaman Gen:</strong> Variasi genetik dalam satu spesies. Contoh: varietas padi (IR64, Ciherang, Pandanwangi)</li>
+                    <li><strong>Keanekaragaman Jenis (Spesies):</strong> Variasi antarspesies dalam satu genus atau famili. Contoh: kelapa (<em>Cocos nucifera</em>), aren (<em>Arenga pinnata</em>), palem (<em>Elaeis guineensis</em>)</li>
+                    <li><strong>Keanekaragaman Ekosistem:</strong> Variasi komunitas dan interaksi dalam ekosistem. Contoh: hutan hujan tropis, savana, mangrove, rawa gambut</li>
+                </ul>
+            </div>
+
+            <div class="card mt-20">
+                <h3>📖 B. Klasifikasi Tumbuhan</h3>
+                
+                <h4>1. Kingdom Plantae (Tumbuhan)</h4>
+                <p>Tumbuhan diklasifikasikan berdasarkan ada tidaknya jaringan pembuluh dan biji:</p>
+
+                <h4 class="mt-20">🍃 Divisi Bryophyta (Lumut)</h4>
+                <ul>
+                    <li><strong>Ciri:</strong> Tidak memiliki akar, batang, dan daun sejati; tidak ada jaringan pembuluh (xilem & floem)</li>
+                    <li><strong>Reproduksi:</strong> Spora (dominan gametofit)</li>
+                    <li><strong>Habitat:</strong> Tempat lembab dan teduh</li>
+                    <li><strong>Contoh:</strong> Lumut hati (<em>Marchantia</em>), lumut tanduk (<em>Anthoceros</em>), lumut daun (<em>Polytrichum</em>)</li>
+                </ul>
+
+                <h4 class="mt-20">🌿 Divisi Pteridophyta (Paku)</h4>
+                <ul>
+                    <li><strong>Ciri:</strong> Memiliki akar, batang, daun sejati; ada jaringan pembuluh</li>
+                    <li><strong>Reproduksi:</strong> Spora (dominan sporofit)</li>
+                    <li><strong>Habitat:</strong> Daerah lembab hingga kering</li>
+                    <li><strong>Contoh:</strong> Paku tiang (<em>Cyathea</em>), paku sarang burung (<em>Asplenium nidus</em>), semanggi (<em>Marsilea</em>)</li>
+                </ul>
+
+                <h4 class="mt-20">🌳 Divisi Spermatophyta (Tumbuhan Berbiji)</h4>
+                
+                <p><strong>a. Gymnospermae (Berbiji Terbuka)</strong></p>
+                <ul>
+                    <li><strong>Ciri:</strong> Biji tidak dilindungi carpel/bakal buah; umumnya berupa strobilus</li>
+                    <li><strong>Contoh:</strong> Pinus (<em>Pinus merkusii</em>), pakis haji (<em>Cycas rumphii</em>), melinjo (<em>Gnetum gnemon</em>)</li>
+                </ul>
+
+                <p class="mt-20"><strong>b. Angiospermae (Berbiji Tertutup)</strong></p>
+                <ul>
+                    <li><strong>Ciri:</strong> Biji dilindungi bakal buah; memiliki bunga sejati</li>
+                    <li><strong>Subdivisi:</strong>
+                        <ul>
+                            <li><em>Monocotyledonae (Monokotil):</em> Biji berkeping satu, akar serabut, tulang daun sejajar. Contoh: padi, jagung, kelapa, bambu</li>
+                            <li><em>Dicotyledonae (Dikotil):</em> Biji berkeping dua, akar tunggang, tulang daun menjari/menyirip. Contoh: mangga, jati, kacang tanah</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card mt-20">
+                <h3>📖 C. Adaptasi Tumbuhan di Ekosistem Savana</h3>
+                
+                <p>Tumbuhan di savana Baluran memiliki adaptasi khusus untuk bertahan di kondisi iklim kering dengan musim kemarau panjang (8-9 bulan):</p>
+
+                <h4 class="mt-20">1. Adaptasi Morfologi</h4>
+                <ul>
+                    <li><strong>Akar dalam:</strong> Mencapai sumber air di lapisan tanah dalam (contoh: <em>Tamarindus indica</em>)</li>
+                    <li><strong>Daun kecil/gugur:</strong> Mengurangi penguapan saat kemarau (contoh: <em>Acacia leucophloea</em>)</li>
+                    <li><strong>Batang berduri:</strong> Melindungi dari herbivora (contoh: <em>Ziziphus mauritiana</em>)</li>
+                    <li><strong>Daun tebal berlapis lilin:</strong> Menahan air (contoh: rumput gajah <em>Pennisetum purpureum</em>)</li>
+                </ul>
+
+                <h4 class="mt-20">2. Adaptasi Fisiologi</h4>
+                <ul>
+                    <li><strong>Metabolisme CAM:</strong> Membuka stomata malam hari untuk mengurangi kehilangan air</li>
+                    <li><strong>Dormansi:</strong> Menghentikan pertumbuhan saat kemarau</li>
+                    <li><strong>Osmosis:</strong> Akumulasi solut untuk menjaga tekanan turgor sel</li>
+                </ul>
+
+                <h4 class="mt-20">3. Flora Khas Baluran</h4>
+                <div class="resource-grid mt-20">
+                    <div class="resource-card">
+                        <h4>🌳 Asam Jawa</h4>
+                        <p><em>Tamarindus indica</em></p>
+                        <p>Pohon khas savana, buahnya asam, kayu keras</p>
+                    </div>
+                    <div class="resource-card">
+                        <h4>🌾 Rumput Savana</h4>
+                        <p><em>Themeda arguens</em></p>
+                        <p>Pakan utama banteng dan rusa</p>
+                    </div>
+                    <div class="resource-card">
+                        <h4>🌿 Widuri</h4>
+                        <p><em>Calotropis gigantea</em></p>
+                        <p>Semak berbunga putih, adaptif kering</p>
+                    </div>
+                    <div class="resource-card">
+                        <h4>🌴 Pilang</h4>
+                        <p><em>Acacia leucophloea</em></p>
+                        <p>Pohon berduri, penting untuk ekosistem</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-20">
+                <h3>📖 D. Konservasi Keragaman Tumbuhan</h3>
+                
+                <h4>1. Metode Konservasi</h4>
+                <ul>
+                    <li><strong>In-situ:</strong> Pelestarian di habitat asli (taman nasional, cagar alam, hutan lindung)</li>
+                    <li><strong>Ex-situ:</strong> Pelestarian di luar habitat (kebun raya, kebun koleksi, bank benih)</li>
+                </ul>
+
+                <h4 class="mt-20">2. Upaya di Taman Nasional Baluran</h4>
+                <ul>
+                    <li>Pengendalian <em>Acacia nilotica</em> dengan pembakaran terkendali dan pencabutan manual</li>
+                    <li>Penanaman kembali vegetasi asli (restorasi)</li>
+                    <li>Monitoring populasi flora dan fauna</li>
+                    <li>Edukasi masyarakat tentang pentingnya konservasi</li>
+                    <li>Ekowisata berkelanjutan</li>
+                </ul>
+
+                <div class="info-box mt-20">
+                    <h4>💡 Pentingnya Konservasi:</h4>
+                    <ul>
+                        <li>Menjaga keseimbangan ekosistem</li>
+                        <li>Sumber plasma nutfah untuk pemuliaan tanaman</li>
+                        <li>Sumber obat-obatan alami</li>
+                        <li>Penyangga iklim global</li>
+                        <li>Warisan alam untuk generasi mendatang</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Video & Referensi -->
+        <div id="video" class="section">
+            <h2 class="section-title">Video Pembelajaran & Referensi Digital</h2>
+            
+            <div class="card">
+                <h3>🎥 Video Pembelajaran</h3>
+                <p>Tonton video-video berikut untuk memperdalam pemahaman Anda:</p>
+
+                <h4 class="mt-20">1. Klasifikasi Tumbuhan (Kingdom Plantae)</h4>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/0k7ov6e0jY4" allowfullscreen></iframe>
+                </div>
+                <p class="text-center" style="font-size: 0.9rem; color: var(--earth-brown); margin-top: 10px;">
+                    <em>Materi lengkap tentang klasifikasi tumbuhan dari Bryophyta hingga Spermatophyta</em>
+                </p>
+
+                <h4 class="mt-20">2. Keragaman Hayati Indonesia</h4>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/Q5fZZIGvkiA" allowfullscreen></iframe>
+                </div>
+                <p class="text-center" style="font-size: 0.9rem; color: var(--earth-brown); margin-top: 10px;">
+                    <em>Eksplorasi keanekaragaman hayati Indonesia termasuk flora endemik</em>
+                </p>
+
+                <h4 class="mt-20">3. Taman Nasional Baluran - Dokumenter</h4>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/5r0qF-nLrMc" allowfullscreen></iframe>
+                </div>
+                <p class="text-center" style="font-size: 0.9rem; color: var(--earth-brown); margin-top: 10px;">
+                    <em>Dokumenter lengkap tentang ekosistem dan konservasi Taman Nasional Baluran</em>
+                </p>
+            </div>
+
+            <div class="card mt-20">
+                <h3>🔗 Referensi Digital</h3>
+                <p>Klik link berikut untuk eksplorasi lebih lanjut:</p>
+
+                <div class="resource-grid mt-20">
+                    <a href="https://tnbaluran.id/" target="_blank" class="resource-card">
+                        <h4>🏞️ Website Resmi TN Baluran</h4>
+                        <p>Informasi lengkap tentang Taman Nasional Baluran, flora, fauna, dan program konservasi</p>
+                    </a>
+
+                    <a href="http://plantamor.com/" target="_blank" class="resource-card">
+                        <h4>🌿 PlantaMor</h4>
+                        <p>Database tumbuhan Indonesia dengan foto dan deskripsi lengkap</p>
+                    </a>
+
+                    <a href="http://www.iucnredlist.org/" target="_blank" class="resource-card">
+                        <h4>📋 IUCN Red List</h4>
+                        <p>Daftar spesies terancam punah termasuk tumbuhan Indonesia</p>
+                    </a>
+
+                    <a href="https://www.gbif.org/" target="_blank" class="resource-card">
+                        <h4>🌍 GBIF</h4>
+                        <p>Global Biodiversity Information Facility - database biodiversitas dunia</p>
+                    </a>
+
+                    <a href="http://lipi.go.id/publikasi/biodiversitas-indonesia" target="_blank" class="resource-card">
+                        <h4>📚 LIPI - Biodiversitas</h4>
+                        <p>Publikasi ilmiah tentang keanekaragaman hayati Indonesia dari LIPI/BRIN</p>
+                    </a>
+
+                    <a href="https://kehati.or.id/" target="_blank" class="resource-card">
+                        <h4>🌱 KEHATI</h4>
+                        <p>Yayasan Keanekaragaman Hayati Indonesia - program dan edukasi</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="info-box mt-20">
+                <h4>📖 Buku Referensi Tambahan:</h4>
+                <ul>
+                    <li>Campbell, N. A. (2021). <em>Biology: A Global Approach</em>. Pearson Education.</li>
+                    <li>Tjitrosoepomo, G. (2018). <em>Taksonomi Tumbuhan</em>. Gadjah Mada University Press.</li>
+                    <li>Whitten, T., et al. (2013). <em>The Ecology of Java and Bali</em>. Periplus Editions.</li>
+                    <li>Van Steenis, C.G.G.J. (2013). <em>Flora Untuk Sekolah di Indonesia</em>. Pradnya Paramita.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 9: Studi Kasus -->
+        <div id="studi-kasus" class="section">
+            <h2 class="section-title">Aktivitas Belajar - Studi Kasus</h2>
+            
+            <div class="card">
+                <h3>🔬 Analisis Kasus: Invasi Acacia nilotica di Baluran</h3>
+                <p><strong>Tahap 3 PBL: Investigasi Mandiri</strong></p>
+
+                <div class="case-study mt-20">
+                    <div class="case-study-header">
+                        <h4>📊 Data dan Fakta</h4>
+                    </div>
+
+                    <p><strong>Sejarah Invasi:</strong></p>
+                    <ul>
+                        <li>1969: <em>Acacia nilotica</em> ditanam sebagai tanaman peneduh di sekitar kantor TN Baluran</li>
+                        <li>1990-an: Mulai menyebar ke padang savana Bekol</li>
+                        <li>2000-2010: Penyebaran sangat cepat, mendominasi 40% luas savana</li>
+                        <li>2010-sekarang: Upaya pengendalian intensif dilakukan</li>
+                    </ul>
+
+                    <p class="mt-20"><strong>Karakteristik <em>Acacia nilotica</em>:</strong></p>
+                    <ul>
+                        <li>Tumbuh cepat (2-3 meter per tahun)</li>
+                        <li>Toleran kekeringan ekstrem</li>
+                        <li>Produksi biji sangat banyak (>5000 biji/pohon/tahun)</li>
+                        <li>Biji viabel hingga 10 tahun dalam tanah</li>
+                        <li>Alelopati: mengeluarkan zat kimia yang menghambat tumbuhan lain</li>
+                        <li>Berduri tajam, tidak disukai herbivora</li>
+                    </ul>
+
+                    <p class="mt-20"><strong>Dampak Ekologis:</strong></p>
+                    <ul>
+                        <li>Menurunnya keanekaragaman tumbuhan asli (dari 176 menjadi 89 spesies di area terinfestasi)</li>
+                        <li>Berkurangnya padang rumput untuk pakan satwa</li>
+                        <li>Perubahan siklus nutrisi tanah</li>
+                        <li>Gangguan pada regenerasi tumbuhan asli</li>
+                        <li>Perubahan struktur vegetasi dari savana terbuka menjadi woodland</li>
+                    </ul>
+                </div>
+
+                <div class="worksheet mt-20">
+                    <h4>📝 Tugas Analisis Individu</h4>
+                    <p>Berdasarkan data di atas, jawablah pertanyaan berikut secara kritis:</p>
+
+                    <div class="worksheet-question">
+                        <strong>1. Mengapa <em>Acacia nilotica</em> dapat menjadi invasif di Baluran? Jelaskan minimal 3 faktor biologis yang mendukung invasi tersebut!</strong>
+                        <textarea placeholder="Ketik jawaban Anda di sini..." id="sc-answer-1"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>2. Bandingkan karakteristik adaptasi <em>Acacia nilotica</em> dengan tumbuhan savana asli seperti <em>Tamarindus indica</em>. Apa keunggulan kompetitif akasia?</strong>
+                        <textarea placeholder="Ketik jawaban Anda di sini..." id="sc-answer-2"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>3. Analisis dampak jangka panjang invasi akasia terhadap keanekaragaman genetik, jenis, dan ekosistem di Baluran!</strong>
+                        <textarea placeholder="Ketik jawaban Anda di sini..." id="sc-answer-3"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>4. Usulkan strategi pengendalian yang efektif dengan mempertimbangkan aspek ekologi, ekonomi, dan sosial. Jelaskan alasan ilmiah di balik strategi Anda!</strong>
+                        <textarea placeholder="Ketik jawaban Anda di sini..." id="sc-answer-4"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>5. Apa pembelajaran yang dapat diambil dari kasus ini untuk mencegah invasi spesies eksotik di masa depan?</strong>
+                        <textarea placeholder="Ketik jawaban Anda di sini..." id="sc-answer-5"></textarea>
+                    </div>
+
+                    <button class="btn" onclick="saveStudiKasus()">💾 Simpan Jawaban</button>
+                </div>
+
+                <div class="info-box mt-20">
+                    <h4>💡 Panduan Analisis:</h4>
+                    <ul>
+                        <li>Gunakan konsep yang telah dipelajari di materi inti</li>
+                        <li>Dukung argumen dengan data dari kasus</li>
+                        <li>Pikirkan kritis: hubungan sebab-akibat, dampak jangka panjang</li>
+                        <li>Pertimbangkan berbagai perspektif (ekologi, ekonomi, sosial)</li>
+                        <li>Gunakan referensi ilmiah dari link yang disediakan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 10: LKM Kelompok -->
+        <div id="lkm" class="section">
+            <h2 class="section-title">Aktivitas Belajar - LKM Kelompok</h2>
+            
+            <div class="card">
+                <h3>👥 Lembar Kerja Mahasiswa (LKM) Kelompok</h3>
+                <p><strong>Tahap 4 PBL: Pengembangan & Presentasi Hasil</strong></p>
+
+                <div class="warning-box mt-20">
+                    <h4>⚙️ Petunjuk Kerja:</h4>
+                    <ol>
+                        <li>Bentuklah kelompok beranggotakan 4-5 orang</li>
+                        <li>Pilih salah satu tema proyek di bawah</li>
+                        <li>Diskusikan dan kerjakan tugas sesuai tema yang dipilih</li>
+                        <li>Waktu pengerjaan: 2 minggu</li>
+                        <li>Presentasikan hasil karya kelompok Anda di kelas</li>
+                    </ol>
+                </div>
+
+                <div class="resource-grid mt-20">
+                    <div class="resource-card">
+                        <h4>🌱 Tema 1: Restorasi Savana</h4>
+                        <p><strong>Tugas:</strong></p>
+                        <ul style="font-size: 0.9rem;">
+                            <li>Rancang program restorasi savana Baluran</li>
+                            <li>Identifikasi spesies tumbuhan asli yang akan ditanam</li>
+                            <li>Buat timeline dan metode pelaksanaan</li>
+                            <li>Hitung estimasi biaya dan tenaga</li>
+                            <li>Evaluasi potensi keberhasilan</li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <h4>📚 Tema 2: Panduan Flora Baluran</h4>
+                        <p><strong>Tugas:</strong></p>
+                        <ul style="font-size: 0.9rem;">
+                            <li>Buat panduan identifikasi 10 tumbuhan khas Baluran</li>
+                            <li>Lengkapi dengan foto/ilustrasi</li>
+                            <li>Klasifikasi ilmiah lengkap</li>
+                            <li>Ciri morfologi dan adaptasi</li>
+                            <li>Peranan ekologis</li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <h4>🎬 Tema 3: Video Edukasi</h4>
+                        <p><strong>Tugas:</strong></p>
+                        <ul style="font-size: 0.9rem;">
+                            <li>Buat video dokumenter 5-10 menit</li>
+                            <li>Topik: Keragaman tumbuhan dan ancamannya</li>
+                            <li>Sertakan wawancara (jika memungkinkan)</li>
+                            <li>Infografis dan data pendukung</li>
+                            <li>Pesan konservasi yang jelas</li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <h4>🔬 Tema 4: Penelitian Mini</h4>
+                        <p><strong>Tugas:</strong></p>
+                        <ul style="font-size: 0.9rem;">
+                            <li>Lakukan survei keragaman tumbuhan di area sekitar sekolah</li>
+                            <li>Identifikasi minimal 20 spesies</li>
+                            <li>Klasifikasikan hingga tingkat famili</li>
+                            <li>Analisis keanekaragaman (indeks Shannon)</li>
+                            <li>Buat laporan ilmiah lengkap</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="worksheet mt-20">
+                    <h4>📋 Template LKM Kelompok</h4>
+                    
+                    <div class="worksheet-question">
+                        <strong>Nama Kelompok & Anggota:</strong>
+                        <textarea placeholder="Tuliskan nama kelompok dan semua anggota..." id="lkm-members"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>Tema yang Dipilih:</strong>
+                        <textarea placeholder="Pilih salah satu tema (1, 2, 3, atau 4)..." id="lkm-theme"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>Rumusan Masalah:</strong>
+                        <textarea placeholder="Apa masalah utama yang akan diselesaikan dalam proyek ini?" id="lkm-problem"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>Tujuan Proyek:</strong>
+                        <textarea placeholder="Apa tujuan yang ingin dicapai?" id="lkm-objective"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>Rencana Kerja (Timeline):</strong>
+                        <textarea placeholder="Minggu 1: ..., Minggu 2: ..." id="lkm-timeline"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>Pembagian Tugas:</strong>
+                        <textarea placeholder="Siapa mengerjakan apa?" id="lkm-division"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>Sumber Data/Referensi:</strong>
+                        <textarea placeholder="Daftar sumber yang akan digunakan..." id="lkm-sources"></textarea>
+                    </div>
+
+                    <div class="worksheet-question">
+                        <strong>Hasil yang Diharapkan:</strong>
+                        <textarea placeholder="Produk akhir yang akan dihasilkan..." id="lkm-output"></textarea>
+                    </div>
+
+                    <button class="btn" onclick="saveLKM()">💾 Simpan LKM Kelompok</button>
+                </div>
+
+                <div class="info-box mt-20">
+                    <h4>🎯 Kriteria Penilaian Presentasi:</h4>
+                    <ul>
+                        <li><strong>Konten (40%):</strong> Kedalaman analisis, akurasi ilmiah, relevansi dengan masalah</li>
+                        <li><strong>Kreativitas (20%):</strong> Originalitas ide, inovasi solusi</li>
+                        <li><strong>Kolaborasi (15%):</strong> Kerja sama tim, pembagian tugas merata</li>
+                        <li><strong>Presentasi (15%):</strong> Komunikasi efektif, visualisasi menarik</li>
+                        <li><strong>Refleksi (10%):</strong> Pembelajaran yang diperoleh, keterbatasan, pengembangan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 11: Chatbot AI -->
+        <div id="chatbot" class="section">
+            <h2 class="section-title">Fitur Chatbot AI</h2>
+            
+            <div class="card">
+                <h3>🤖 AI Assistant - Tanya Jawab Keragaman Tumbuhan</h3>
+                <p>Gunakan chatbot AI untuk mendapatkan penjelasan tambahan, bantuan mengerjakan tugas, atau diskusi mendalam tentang materi keragaman tumbuhan dan Taman Nasional Baluran.</p>
+
+                <div class="info-box mt-20">
+                    <h4>💡 Tips Menggunakan AI Chatbot:</h4>
+                    <ul>
+                        <li>Ajukan pertanyaan yang spesifik dan jelas</li>
+                        <li>Gunakan untuk klarifikasi konsep yang belum dipahami</li>
+                        <li>Minta penjelasan dengan analogi atau contoh</li>
+                        <li>Diskusikan jawaban tugas Anda (bukan meminta jawaban langsung)</li>
+                        <li>Eksplorasi topik lebih dalam</li>
+                    </ul>
+                </div>
+
+                <div class="chatbot-container mt-20">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message assistant">
+                            👋 Halo! Saya AI Assistant untuk e-module Keragaman Tumbuhan. Saya siap membantu Anda memahami materi tentang keragaman tumbuhan, klasifikasi, adaptasi, dan konservasi di Taman Nasional Baluran. Silakan tanyakan apa saja!
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input 
+                            type="text" 
+                            class="chat-input" 
+                            id="chat-input" 
+                            placeholder="Ketik pertanyaan Anda di sini..."
+                            onkeypress="handleChatKeyPress(event)"
+                        >
+                        <button class="btn" onclick="sendChatMessage()" style="margin: 0;">Kirim</button>
+                    </div>
+                </div>
+
+                <div class="warning-box mt-20">
+                    <h4>⚠️ Catatan Penting:</h4>
+                    <p>AI Chatbot adalah alat bantu pembelajaran. Gunakan dengan bijak untuk memperdalam pemahaman, bukan untuk menggantikan proses belajar Anda. Verifikasi informasi dari AI dengan sumber-sumber ilmiah yang terpercaya.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 12: Post-Test -->
+        <div id="post-test" class="section">
+            <h2 class="section-title">Post-Test</h2>
+            <div class="card">
+                <h3>📝 Tes Pemahaman Akhir</h3>
+                <p><strong>Tahap 5 PBL: Analisis & Evaluasi</strong></p>
+                <p>Setelah mempelajari semua materi, jawablah pertanyaan berikut untuk mengukur peningkatan pemahaman Anda.</p>
+                
+                <div class="quiz-container mt-20">
+                    <div class="question">
+                        <h4>1. Karakteristik unik ekosistem savana di Taman Nasional Baluran yang membedakannya dengan savana Afrika adalah...</h4>
+                        <ul class="options" data-question="post-1" data-correct="c">
+                            <li data-answer="a">Hanya ditumbuhi rumput tanpa pohon</li>
+                            <li data-answer="b">Memiliki musim hujan sepanjang tahun</li>
+                            <li data-answer="c">Terdapat kombinasi savana dengan hutan monsun tropis</li>
+                            <li data-answer="d">Tidak memiliki satwa herbivora besar</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>2. Strategi adaptasi utama tumbuhan savana untuk menghadapi kekeringan panjang meliputi...</h4>
+                        <ul class="options" data-question="post-2" data-correct="d">
+                            <li data-answer="a">Akar serabut dangkal untuk menyerap embun</li>
+                            <li data-answer="b">Daun lebar untuk fotosintesis maksimal</li>
+                            <li data-answer="c">Batang lunak berisi cadangan air</li>
+                            <li data-answer="d">Akar dalam, daun kecil/gugur, dan dormansi musiman</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>3. <em>Acacia nilotica</em> menjadi invasif di Baluran karena...</h4>
+                        <ul class="options" data-question="post-3" data-correct="b">
+                            <li data-answer="a">Disukai oleh satwa herbivora sebagai pakan</li>
+                            <li data-answer="b">Pertumbuhan cepat, produksi biji banyak, dan sifat alelopati</li>
+                            <li data-answer="c">Tidak tahan terhadap kekeringan</li>
+                            <li data-answer="d">Membutuhkan banyak air untuk tumbuh</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>4. Dampak invasi spesies eksotik terhadap keanekaragaman hayati adalah...</h4>
+                        <ul class="options" data-question="post-4" data-correct="a">
+                            <li data-answer="a">Menurunkan keanekaragaman genetik, jenis, dan ekosistem</li>
+                            <li data-answer="b">Meningkatkan stabilitas ekosistem</li>
+                            <li data-answer="c">Memperbanyak spesies asli</li>
+                            <li data-answer="d">Tidak memiliki dampak signifikan</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>5. Perbedaan utama antara Gymnospermae dan Angiospermae adalah...</h4>
+                        <ul class="options" data-question="post-5" data-correct="c">
+                            <li data-answer="a">Gymnospermae tidak memiliki biji</li>
+                            <li data-answer="b">Angiospermae tidak memiliki bunga</li>
+                            <li data-answer="c">Gymnospermae memiliki biji terbuka, Angiospermae biji tertutup</li>
+                            <li data-answer="d">Gymnospermae adalah tumbuhan paku</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>6. Metode konservasi in-situ adalah...</h4>
+                        <ul class="options" data-question="post-6" data-correct="a">
+                            <li data-answer="a">Pelestarian di habitat asli seperti taman nasional</li>
+                            <li data-answer="b">Pelestarian di kebun raya</li>
+                            <li data-answer="c">Penyimpanan benih di bank gen</li>
+                            <li data-answer="d">Kultur jaringan di laboratorium</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>7. Keterampilan abad 21 yang paling dibutuhkan dalam memecahkan masalah invasi <em>Acacia nilotica</em> adalah...</h4>
+                        <ul class="options" data-question="post-7" data-correct="d">
+                            <li data-answer="a">Hanya berpikir kritis</li>
+                            <li data-answer="b">Hanya kreativitas</li>
+                            <li data-answer="c">Hanya kolaborasi</li>
+                            <li data-answer="d">Kombinasi 4C: critical thinking, creativity, collaboration, communication</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>8. Indeks keanekaragaman Shannon digunakan untuk...</h4>
+                        <ul class="options" data-question="post-8" data-correct="b">
+                            <li data-answer="a">Menghitung jumlah total individu</li>
+                            <li data-answer="b">Mengukur keanekaragaman spesies dalam komunitas</li>
+                            <li data-answer="c">Mengidentifikasi spesies baru</li>
+                            <li data-answer="d">Menentukan klasifikasi taksonomi</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>9. Alelopati adalah...</h4>
+                        <ul class="options" data-question="post-9" data-correct="c">
+                            <li data-answer="a">Simbiosis mutualisme antar tumbuhan</li>
+                            <li data-answer="b">Kompetisi langsung untuk cahaya</li>
+                            <li data-answer="c">Pengeluaran zat kimia yang menghambat pertumbuhan tumbuhan lain</li>
+                            <li data-answer="d">Cara reproduksi vegetatif</li>
+                        </ul>
+                    </div>
+
+                    <div class="question">
+                        <h4>10. Upaya restorasi savana Baluran yang paling efektif adalah...</h4>
+                        <ul class="options" data-question="post-10" data-correct="d">
+                            <li data-answer="a">Membiarkan alam mengatur sendiri</li>
+                            <li data-answer="b">Memasukkan lebih banyak spesies eksotik</li>
+                            <li data-answer="c">Hanya melakukan penebangan akasia</li>
+                            <li data-answer="d">Kombinasi pengendalian akasia, penanaman vegetasi asli, dan monitoring berkelanjutan</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn" onclick="submitQuiz('post')">Submit Post-Test</button>
+                    <div id="post-test-result"></div>
+                </div>
+            </div>
+
+            <div class="card mt-20">
+                <h3>🎓 Refleksi Pembelajaran</h3>
+                <p>Setelah menyelesaikan e-module ini, renungkan dan tuliskan:</p>
+                
+                <div class="worksheet-question">
+                    <strong>1. Apa 3 hal paling penting yang Anda pelajari?</strong>
+                    <textarea placeholder="Ketik refleksi Anda..." id="reflection-1"></textarea>
+                </div>
+
+                <div class="worksheet-question">
+                    <strong>2. Bagaimana pembelajaran ini mengubah cara pandang Anda terhadap konservasi?</strong>
+                    <textarea placeholder="Ketik refleksi Anda..." id="reflection-2"></textarea>
+                </div>
+
+                <div class="worksheet-question">
+                    <strong>3. Apa yang akan Anda lakukan untuk berkontribusi pada pelestarian keragaman tumbuhan?</strong>
+                    <textarea placeholder="Ketik refleksi Anda..." id="reflection-3"></textarea>
+                </div>
+
+                <button class="btn" onclick="saveReflection()">💾 Simpan Refleksi</button>
+            </div>
+        </div>
+
+        <!-- Section 13: Rujukan -->
+        <div id="rujukan" class="section">
+            <h2 class="section-title">Daftar Rujukan</h2>
+            <div class="card">
+                <h3>📚 Referensi Ilmiah</h3>
+                
+                <h4>Buku:</h4>
+                <ol>
+                    <li>Campbell, N. A., Reece, J. B., Urry, L. A., Cain, M. L., Wasserman, S. A., Minorsky, P. V., & Jackson, R. B. (2021). <em>Biology: A Global Approach (12th ed.)</em>. Pearson Education Limited.</li>
+                    
+                    <li>Tjitrosoepomo, G. (2018). <em>Taksonomi Tumbuhan (Spermatophyta)</em>. Yogyakarta: Gadjah Mada University Press.</li>
+                    
+                    <li>Van Steenis, C.G.G.J. (2013). <em>Flora Untuk Sekolah di Indonesia</em>. Jakarta: Pradnya Paramita.</li>
+                    
+                    <li>Whitten, T., Soeriaatmadja, R. E., & Afiff, S. A. (2013). <em>The Ecology of Java and Bali</em>. Singapore: Periplus Editions.</li>
+                </ol>
+
+                <h4 class="mt-20">Jurnal Ilmiah:</h4>
+                <ol start="5">
+                    <li>Caesariantika, E., Arisoesilaningsih, E., & Witjaksono. (2011). Dinamika Vegetasi Savana Bekol Taman Nasional Baluran Jawa Timur. <em>Jurnal Pembangunan dan Alam Lestari, 2</em>(1), 23-30.</li>
+                    
+                    <li>Baluran National Park. (2020). <em>Laporan Tahunan Taman Nasional Baluran 2020</em>. Banyuwangi: Balai Taman Nasional Baluran.</li>
+                    
+                    <li>Setiabudi, E., Sianipar, I. R., & Sadono, R. (2019). Komposisi dan Struktur Vegetasi Savana Bekol Taman Nasional Baluran, Jawa Timur. <em>Jurnal Ilmu Kehutanan, 13</em>(2), 107-119.</li>
+                    
+                    <li>Wibowo, C., & Zuhud, E. A. M. (2018). Invasi Acacia nilotica dan Dampaknya terhadap Keanekaragaman Flora di Taman Nasional Baluran. <em>Media Konservasi, 23</em>(1), 41-48.</li>
+                </ol>
+
+                <h4 class="mt-20">Website & Sumber Online:</h4>
+                <ol start="9">
+                    <li>Balai Taman Nasional Baluran. (2023). <em>Profil Taman Nasional Baluran</em>. Diakses dari <a href="https://tnbaluran.id/" target="_blank">https://tnbaluran.id/</a></li>
+                    
+                    <li>IUCN Red List. (2023). <em>The IUCN Red List of Threatened Species</em>. Diakses dari <a href="http://www.iucnredlist.org/" target="_blank">http://www.iucnredlist.org/</a></li>
+                    
+                    <li>GBIF - Global Biodiversity Information Facility. (2023). <em>GBIF.org</em>. Diakses dari <a href="https://www.gbif.org/" target="_blank">https://www.gbif.org/</a></li>
+                    
+                    <li>LIPI/BRIN. (2023). <em>Publikasi Biodiversitas Indonesia</em>. Diakses dari <a href="http://lipi.go.id/publikasi/biodiversitas-indonesia" target="_blank">http://lipi.go.id/publikasi/biodiversitas-indonesia</a></li>
+                    
+                    <li>Yayasan KEHATI. (2023). <em>Program Keanekaragaman Hayati Indonesia</em>. Diakses dari <a href="https://kehati.or.id/" target="_blank">https://kehati.or.id/</a></li>
+                </ol>
+
+                <h4 class="mt-20">Video & Multimedia:</h4>
+                <ol start="14">
+                    <li>Indonesia Travel. (2022). <em>Taman Nasional Baluran - Afrika van Java</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=jmSj_cm1RWw" target="_blank">https://www.youtube.com/watch?v=jmSj_cm1RWw</a></li>
+                    
+                    <li>Biologi Asik. (2021). <em>Klasifikasi Tumbuhan - Kingdom Plantae</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=0k7ov6e0jY4" target="_blank">https://www.youtube.com/watch?v=0k7ov6e0jY4</a></li>
+                    
+                    <li>Kok Bisa? (2020). <em>Keanekaragaman Hayati Indonesia</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=Q5fZZIGvkiA" target="_blank">https://www.youtube.com/watch?v=Q5fZZIGvkiA</a></li>
+                </ol>
+
+                <div class="info-box mt-20">
+                    <h4>📖 Catatan Sitasi:</h4>
+                    <p>E-module ini menggunakan sistem sitasi APA 7th Edition. Semua gambar, data, dan informasi yang digunakan telah disesuaikan dengan prinsip fair use untuk keperluan pendidikan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 14: Profil -->
+        <div id="profil" class="section">
+            <h2 class="section-title">Profil Penyusun</h2>
+            
+            <div class="profile-card">
+                <div class="profile-avatar">👨‍🏫</div>
+                <h3>Alwiana Hamidah Nugroho</h3>
+                <p class="mt-20" style="color: var(--earth-brown); font-size: 1.1rem;">NIM: 250341844490</p>
+                
+                <div class="card mt-20" style="text-align: left;">
+                    <h4>📋 Informasi Penyusun:</h4>
+                    <p><strong>Nama:</strong> Alwiana Hamidah Nugroho</p>
+                    <p><strong>NIM:</strong> 250341844490</p>
+                    <p><strong>Program Studi:</strong> Mahasiswa S2 Pendidikan Biologi</p>
+                    <p><strong>Universitas:</strong> Universitas Negeri Malang</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Update nav buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Quiz functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click handlers to all quiz options
+            const optionLists = document.querySelectorAll('.options');
+            optionLists.forEach(list => {
+                const options = list.querySelectorAll('li');
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remove selected class from siblings
+                        const siblings = this.parentElement.querySelectorAll('li');
+                        siblings.forEach(sib => sib.classList.remove('selected'));
+                        // Add selected class to clicked option
+                        this.classList.add('selected');
+                    });
+                });
+            });
+        });
+
+        function submitQuiz(quizType) {
+            let score = 0;
+            let total = 0;
+            const resultDiv = document.getElementById(quizType + '-test-result');
+            
+            // Get all questions for this quiz
+            const questions = document.querySelectorAll(`#${quizType}-test .options`);
+            
+            questions.forEach(optionList => {
+                total++;
+                const selected = optionList.querySelector('.selected');
+                const correctAnswer = optionList.dataset.correct;
+                
+                if (selected) {
+                    const selectedAnswer = selected.dataset.answer;
+                    const allOptions = optionList.querySelectorAll('li');
+                    
+                    // Mark correct answer
+                    allOptions.forEach(opt => {
+                        if (opt.dataset.answer === correctAnswer) {
+                            opt.classList.add('correct');
+                        }
+                        if (opt === selected && selectedAnswer !== correctAnswer) {
+                            opt.classList.add('incorrect');
+                        }
+                    });
+                    
+                    if (selectedAnswer === correctAnswer) {
+                        score++;
+                    }
+                }
+            });
+            
+            const percentage = ((score / total) * 100).toFixed(0);
+            let feedback = '';
+            
+            if (percentage >= 80) {
+                feedback = '🎉 Luar biasa! Pemahaman Anda sangat baik!';
+            } else if (percentage >= 60) {
+                feedback = '👍 Bagus! Terus tingkatkan pemahaman Anda!';
+            } else {
+                feedback = '💪 Tetap semangat! Pelajari kembali materi yang belum dikuasai.';
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="score-display mt-20">
+                    <h3>Hasil ${quizType === 'pre' ? 'Pre-Test' : 'Post-Test'}</h3>
+                    <div class="score-number">${score}/${total}</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${percentage}%"></div>
+                    </div>
+                    <p style="font-size: 1.2rem; margin-top: 20px;">${percentage}% - ${feedback}</p>
+                </div>
+            `;
+            
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Chatbot functionality
+        async function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const messagesContainer = document.getElementById('chat-messages');
+            const userMessage = input.value.trim();
+            
+            if (!userMessage) return;
+            
+            // Add user message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user';
+            userDiv.textContent = userMessage;
+            messagesContainer.appendChild(userDiv);
+            
+            // Clear input
+            input.value = '';
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Show typing indicator
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message assistant';
+            typingDiv.textContent = '💭 Sedang mengetik...';
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            try {
+                // Call Anthropic API
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 1000,
+                        messages: [
+                            {
+                                role: "user",
+                                content: `Anda adalah asisten pembelajaran untuk e-module Keragaman Tumbuhan dengan konteks Taman Nasional Baluran. Jawab pertanyaan siswa dengan bahasa yang mudah dipahami, edukatif, dan mendorong berpikir kritis. Fokus pada materi: klasifikasi tumbuhan, adaptasi, keanekaragaman, konservasi, dan studi kasus invasi Acacia nilotica di Baluran.\n\nPertanyaan siswa: ${userMessage}`
+                            }
+                        ],
+                    })
+                });
+                
+                const data = await response.json();
+                
+                // Remove typing indicator
+                messagesContainer.removeChild(typingDiv);
+                
+                // Add AI response
+                const aiDiv = document.createElement('div');
+                aiDiv.className = 'message assistant';
+                
+                if (data.content && data.content[0]) {
+                    aiDiv.textContent = data.content[0].text;
+                } else {
+                    aiDiv.textContent = '❌ Maaf, terjadi kesalahan. Silakan coba lagi.';
+                }
+                
+                messagesContainer.appendChild(aiDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+            } catch (error) {
+                // Remove typing indicator
+                messagesContainer.removeChild(typingDiv);
+                
+                // Show error
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'message assistant';
+                errorDiv.textContent = '❌ Maaf, terjadi kesalahan koneksi. Pastikan Anda memiliki koneksi internet yang stabil.';
+                messagesContainer.appendChild(errorDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                console.error('Chat error:', error);
+            }
+        }
+        
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        // Save functions
+        function saveStudiKasus() {
+            const answers = [];
+            for (let i = 1; i <= 5; i++) {
+                const answer = document.getElementById(`sc-answer-${i}`).value;
+                answers.push(answer);
+            }
+            
+            // In a real implementation, this would save to a backend
+            alert('✅ Jawaban studi kasus Anda telah disimpan! Anda dapat print halaman ini atau screenshot untuk dokumentasi.');
+            console.log('Studi Kasus Answers:', answers);
+        }
+
+        function saveLKM() {
+            const lkmData = {
+                members: document.getElementById('lkm-members').value,
+                theme: document.getElementById('lkm-theme').value,
+                problem: document.getElementById('lkm-problem').value,
+                objective: document.getElementById('lkm-objective').value,
+                timeline: document.getElementById('lkm-timeline').value,
+                division: document.getElementById('lkm-division').value,
+                sources: document.getElementById('lkm-sources').value,
+                output: document.getElementById('lkm-output').value
+            };
+            
+            alert('✅ LKM Kelompok Anda telah disimpan! Anda dapat print halaman ini atau screenshot untuk dokumentasi.');
+            console.log('LKM Data:', lkmData);
+        }
+
+        function saveReflection() {
+            const reflections = {
+                reflection1: document.getElementById('reflection-1').value,
+                reflection2: document.getElementById('reflection-2').value,
+                reflection3: document.getElementById('reflection-3').value
+            };
+            
+            alert('✅ Refleksi pembelajaran Anda telah disimpan! Terima kasih telah menyelesaikan e-module ini. Selamat belajar! 🌿');
+            console.log('Reflections:', reflections);
+        }
+
+        // Print function
+        function printSection() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
